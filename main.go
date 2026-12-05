@@ -39,13 +39,13 @@ func query(encodedDomain []byte, dnsProvider string, dnsQueryType byte) net.IP {
 	conn.SetWriteDeadline(time.Now().Add(10 * time.Second))
 
 	header := []byte{
-		// 1. Header (Tam 12 byte)
+		// 1. Header (12 byte)
 		0x12, 0x34, // ID
 		0x01, 0x00, // Flags (Standard query + Recursion)
 		0x00, 0x01, // QDCOUNT (1 soru)
 		0x00, 0x00, // ANCOUNT
 		0x00, 0x00, // NSCOUNT
-		0x00, 0x00, // ARCOUNT (Burası eksikti, 12 byte tamamlandı)
+		0x00, 0x00, // ARCOUNT
 
 	}
 
